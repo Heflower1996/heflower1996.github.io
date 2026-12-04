@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Seminar · Henry J. Flowers Portillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #fbfaf9; --surface: #f3f0ee; --fg: #1d1b1b; --muted: #5f5958;
+  --rule: #e2dcda; --accent: #b3122a; --accent-soft: #f6e4e6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151313; --surface: #1f1c1c; --fg: #ece8e7; --muted: #a8a09f;
+    --rule: #333030; --accent: #ef5a6c; --accent-soft: #3a1d21; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; }
+.back { font-size: 0.9rem; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.bar { width: 44px; height: 5px; background: var(--accent); margin: 28px 0 16px; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; line-height: 1.15; margin: 0 0 10px; }
+.intro { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+
+.gate { background: var(--surface); border-radius: 4px; padding: 26px 28px; max-width: 460px; }
+.gate label { display: block; font-weight: 600; margin-bottom: 8px; }
+.gate .row { display: flex; gap: 10px; }
+.gate input {
+  flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px;
+}
+.gate input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.gate button {
+  font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff;
+  border: 0; border-radius: 3px; padding: 10px 18px;
+}
+.gate button:disabled { opacity: 0.6; cursor: wait; }
+.msg { margin: 10px 0 0; font-size: 0.9rem; min-height: 1.4em; }
+.msg.err { color: var(--accent); }
+
+.decks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.deck {
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg);
+  border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 4px; padding: 20px 22px; background: var(--bg);
+}
+.deck:hover { border-color: var(--accent); }
+.deck .tag { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.deck h2 { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin: 0; }
+.deck p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.deck .open { margin-top: 6px; font-weight: 600; color: var(--accent); font-size: 0.93rem; }
+.tip { margin-top: 18px; font-size: 0.86rem; color: var(--muted); }
+.lock { margin-top: 22px; font: inherit; font-size: 0.86rem; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+@media (max-width: 600px) { .decks { grid-template-columns: 1fr; } h1 { font-size: 1.85rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to the main page</a>
+  <div class="bar"></div>
+  <h1>Seminar</h1>
+  <p class="intro">My teaching and research presentations. Enter the access code you received to open them.</p>
+
+  <form class="gate" id="gate" autocomplete="off">
+    <label for="code">Access code</label>
+    <div class="row">
+      <input type="password" id="code" required>
+      <button type="submit" id="go">Open</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </form>
+
+  <div id="unlocked" hidden>
+    <div class="decks">
+      <a class="deck" id="teaching" target="_blank" rel="noopener">
+        <span class="tag">Teaching</span>
+        <h2>What Is Environmental Economics?</h2>
+        <p>Lecture 1: incentives, pollution, and the design of policy. Includes an interactive supply and demand example.</p>
+        <span class="open">Open presentation →</span>
+      </a>
+      <a class="deck" id="research" target="_blank" rel="noopener">
+        <span class="tag">Research</span>
+        <h2>Forecasting U.S. Meat Exports with Deep Learning</h2>
+        <p>Job market paper and research plan.</p>
+        <span class="open">Open presentation →</span>
+      </a>
+    </div>
+    <p class="tip">Each presentation opens in a new tab. Use the arrow keys or click to move through the slides, and press F for full screen.</p>
+    <button class="lock" type="button" id="lock">Lock this page</button>
+  </div>
+</div>
+
+<script>
+var FILES = { teaching: 'seminar/teaching.bin', research: 'seminar/research.bin' };
+
+async function decrypt(url, code) {
+  var buf = new Uint8Array(await (await fetch(url, { cache: 'no-store' })).arrayBuffer());
+  var salt = buf.slice(0, 16), iv = buf.slice(16, 28), data = buf.slice(28);
+  var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+  var key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: salt, iterations: 310000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data);
+  return URL.createObjectURL(new Blob([plain], { type: 'text/html' }));
+}
+
+async function unlock(code) {
+  var msg = document.getElementById('msg'), go = document.getElementById('go');
+  msg.className = 'msg'; msg.textContent = 'Opening…'; go.disabled = true;
+  try {
+    var urls = await Promise.all([decrypt(FILES.teaching, code), decrypt(FILES.research, code)]);
+    document.getElementById('teaching').href = urls[0];
+    document.getElementById('research').href = urls[1];
+    document.getElementById('gate').hidden = true;
+    document.getElementById('unlocked').hidden = false;
+    try { sessionStorage.setItem('seminar-code', code); } catch (e) {}
+  } catch (e) {
+    msg.className = 'msg err';
+    msg.textContent = 'That code is not correct. Please check it and try again.';
+    try { sessionStorage.removeItem('seminar-code'); } catch (e2) {}
+  }
+  go.disabled = false;
+}
+
+document.getElementById('gate').addEventListener('submit', function (e) {
+  e.preventDefault();
+  unlock(document.getElementById('code').value.trim());
+});
+
+document.getElementById('lock').addEventListener('click', function () {
+  try { sessionStorage.removeItem('seminar-code'); } catch (e) {}
+  location.reload();
+});
+
+try { var saved = sessionStorage.getItem('seminar-code'); if (saved) unlock(saved); } catch (e) {}
+</script>
+</body>
+</html>
