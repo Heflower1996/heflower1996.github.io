@@ -138,7 +138,7 @@ async function unlock(code) {
 
 document.getElementById('gate').addEventListener('submit', function (e) {
   e.preventDefault();
-  unlock(document.getElementById('code').value.trim());
+  unlock(document.getElementById('code').value.trim().toUpperCase());
 });
 
 document.getElementById('lock').addEventListener('click', function () {
